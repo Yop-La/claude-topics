@@ -1,0 +1,11 @@
+{
+  "name": "topics-marketplace",
+  "owner": { "name": "Yop-La" },
+  "plugins": [
+    {
+      "name": "topics",
+      "source": "./",
+      "description": "Multi-session work-topic management — never lose the thread between sessions."
+    }
+  ]
+}

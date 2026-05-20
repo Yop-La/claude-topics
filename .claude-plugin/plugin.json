@@ -1,0 +1,7 @@
+{
+  "name": "topics",
+  "description": "Multi-session work-topic management — start, save, reload, list, recap and archive topics with persistent context.",
+  "version": "1.0.0",
+  "author": { "name": "Yop-La" },
+  "owner": { "name": "Yop-La" }
+}
