@@ -17,6 +17,17 @@ It's a productivity multiplier: juggle five parallel topics and never drop one.
 /topics:load     ← Monday, 9am. Claude tells *you* where you left off.
 ```
 
+**A topic is a real folder, not a ticket.** Each topic gets its own directory,
+so everything that belongs to it lives right next to its context — specs,
+exports, screenshots, scratch notes, sample data, draft files. Far richer than
+a one-line ticket: the whole working material of the subject sits in one place,
+and Claude picks it up on `load`.
+
+**Starting a new topic costs one command.** `/topics:new` spins up a fresh
+topic in seconds — folder created, context captured. Taking on a new subject
+never means "where do I even put this?" again. The friction is gone, so you
+actually start the new work instead of keeping it loose in your head.
+
 ## Why not just a ticket or a todo?
 
 A ticketing system and a todo list track **what to do**. They do *not* hold the
@@ -28,6 +39,8 @@ thing that actually costs you time to rebuild: your **working state**.
 | Captures repos, branches, live git diff | ❌ | ❌ | ✅ |
 | Records *why* you chose an approach | ❌ | ❌ | ✅ |
 | Reloads the context **into your AI assistant** | ❌ | ❌ | ✅ |
+| A dedicated folder for the subject's files | ❌ | ❌ | ✅ |
+| One command to start a new subject | ⚠️ | ✅ | ✅ |
 | Lives next to your code, versionable, no SaaS | ❌ | ⚠️ | ✅ |
 | Zero app, zero login, plain Markdown | ❌ | ⚠️ | ✅ |
 

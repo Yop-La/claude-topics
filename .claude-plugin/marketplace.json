@@ -5,7 +5,7 @@
     {
       "name": "topics",
       "source": "./",
-      "description": "Multi-session work-topic management — never lose the thread between sessions."
+      "description": "Each topic is a dedicated folder for its context and files — start new subjects in one command and never lose the thread between sessions."
     }
   ]
 }
