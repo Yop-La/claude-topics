@@ -2,7 +2,7 @@
 name: save
 description: Save or update a topic's CONTEXT.md (progress, next steps, git state of repos) to preserve context from one session to the next
 argument-hint: [topic-slug (optional)]
-allowed-tools: Read, Write, Edit, Glob, Bash(echo *), Bash(ls *), Bash(pwd), Bash(git -C * status), Bash(git -C * branch --show-current), Bash(git -C * diff --stat), Bash(git -C * log --oneline -5)
+allowed-tools: Read, Write, Edit, Glob, Bash(echo *), Bash(ls *), Bash(pwd), Bash(test *), Bash(git -C * status), Bash(git -C * branch --show-current), Bash(git -C * diff --stat), Bash(git -C * log --oneline -5), Bash(bash *topics-sync.sh), Bash(python3 *presence.py *)
 ---
 
 # Save a Topic
@@ -22,7 +22,16 @@ In the steps below, `<root>` means this resolved path.
      the user choose.
    - If the topic does not exist, suggest `/topics:new`.
 
-2. **Read the existing `CONTEXT.md`** to know the current state and linked repos.
+2. **Sync, check other sessions, then read the existing `CONTEXT.md`**:
+   - If `<root>/.sync/topics-sync.sh` exists, run it first
+     (`bash <root>/.sync/topics-sync.sh`) so the file includes what other
+     machines or sessions wrote.
+   - If `<root>/.sync/presence.py` exists, run
+     `python3 <root>/.sync/presence.py noter <topic-slug>`: it records this
+     session on the topic and prints any **other active session** on it. If
+     there is one, tell the user (machine, since when, folder) before writing.
+   - Then read `CONTEXT.md` (freshly, even if you read it earlier in the
+     session) to know the current state and linked repos.
 
 3. **Collect git state** for each repo in the *Repos & branches involved* section:
    - `git -C <repo> branch --show-current`
@@ -36,7 +45,11 @@ In the steps below, `<root>` means this resolved path.
    - What is left to do
    - Blockers or important decisions
 
-5. **Update `CONTEXT.md`**, rewriting only the changed sections (use Edit):
+5. **Update `CONTEXT.md` with targeted edits only**: use Edit on the
+   changed lines, or append at the end of the file. **Never rewrite the whole
+   file** (no full Write of an existing `CONTEXT.md`): another session may have
+   added content since you last read it. If another session is active on the
+   topic, prefer appending a dated block at the end of the file. Sections:
    - **Updated**: today's date
    - **Status**: `in-progress` / `blocked` / `done` depending on the state
    - **Repos & branches involved**: up-to-date branches, notable modified files
@@ -52,5 +65,8 @@ In the steps below, `<root>` means this resolved path.
    `/topics:recap` skill. The exact procedure for regenerating the *In progress*
    section is the one in the `/topics:recap` skill.
 
-7. **Confirm**: show a short summary (Status, remaining Next Steps) of what was
+7. **Sync again**: if `<root>/.sync/topics-sync.sh` exists, run it so the
+   update reaches the other machines.
+
+8. **Confirm**: show a short summary (Status, remaining Next Steps) of what was
    saved, and note that the shareable `RECAP.md` was refreshed.
